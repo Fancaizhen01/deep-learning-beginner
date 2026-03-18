@@ -1,0 +1,10 @@
+[
+  { "modelId": "linear_regression", "label": "第1步：线性回归", "suggestedMinutes": 30 },
+  { "modelId": "logistic_regression", "label": "第2步：逻辑回归", "suggestedMinutes": 35 },
+  { "modelId": "mlp", "label": "第3步：多层感知机 MLP", "suggestedMinutes": 45 },
+  { "modelId": "cnn", "label": "第4步：卷积神经网络 CNN", "suggestedMinutes": 50 },
+  { "modelId": "rnn", "label": "第5步：循环神经网络 RNN", "suggestedMinutes": 45 },
+  { "modelId": "lstm", "label": "第6步：LSTM", "suggestedMinutes": 45 },
+  { "modelId": "transformer", "label": "第7步：Transformer", "suggestedMinutes": 60 },
+  { "modelId": "yolo_basic", "label": "第8步：YOLO 基础版", "suggestedMinutes": 50 }
+]

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学习计划 - 深度学习小白学习站</title>
+  <link href="./css/main.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">深度学习小白</a>
+    <ul class="nav-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="models.html">模型库</a></li>
+      <li><a href="dictionary.html">小白词典</a></li>
+      <li><a href="plan.html" class="active">学习计划</a></li>
+      <li><a href="about.html">关于</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" aria-label="切换主题">浅色</button>
+  </nav>
+  <main class="main">
+    <h1 class="page-title">学习计划</h1>
+    <p class="page-desc">按推荐顺序学习，标记已学并保存笔记。</p>
+    <div id="planProgress" class="plan-progress"></div>
+    <div id="planList"></div>
+  </main>
+  <script src="./data/data.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/plan.js"></script>
+</body>
+</html>

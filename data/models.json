@@ -1,0 +1,331 @@
+[
+  {
+    "id": "linear_regression",
+    "name": "线性回归",
+    "summary": "用一条直线去贴近一堆点，最后学出「斜率 w」和「偏移 b」。",
+    "flowchart": "linear_regression.png",
+    "functionCheatsheet": [
+      { "name": "import ... as ...", "brief": "把工具拿进来，并起个短名字" },
+      { "name": "np.array(...)", "brief": "把一串数字变成能算的表（数组）" },
+      { "name": "dtype=np.float32", "brief": "数字统一成小数格式" },
+      { "name": "range(n)", "brief": "重复做 n 次（循环用）" },
+      { "name": "np.mean(...)", "brief": "求平均数" },
+      { "name": "** 2", "brief": "平方（如 3**2=9）" },
+      { "name": "print(...)", "brief": "把结果显示出来" },
+      { "name": "f\"...\"", "brief": "把变量塞进字符串里一起打印" }
+    ],
+    "codeBlocks": [
+      {
+        "title": "数据准备与训练",
+        "code": "import numpy as np\n\nx = np.array([1, 2, 3, 4, 5], dtype=np.float32)\ny = np.array([2, 4, 6, 8, 10], dtype=np.float32)\n\nw, b = 0.0, 0.0\nlr = 0.01\nepochs = 100\n\nfor _ in range(epochs):\n    y_pred = w * x + b\n    loss = np.mean((y_pred - y) ** 2)\n    dw = np.mean(2 * (y_pred - y) * x)\n    db = np.mean(2 * (y_pred - y))\n    w -= lr * dw\n    b -= lr * db\n\nprint(f\"学到的 w={w:.2f}, b={b:.2f}\")",
+        "lines": [
+          { "lineNumber": 1, "code": "import numpy as np", "comment": "把 numpy 拿来用，简称 np", "explanation": "numpy 是做数学运算的工具箱，先拿到桌上才能用。", "functionDetail": { "name": "import numpy as np", "meaning": "导入 numpy，并给它起名叫 np", "role": "把 numpy 这个计算工具箱拿进来用", "oneLine": "我要用计算工具，先把工具拿到桌上", "required": "必须" } },
+          { "lineNumber": 2, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 3, "code": "x = np.array([1, 2, 3, 4, 5], dtype=np.float32)", "comment": "做出输入 x（统一成小数）", "explanation": "把散装数字装进可计算的盒子里。", "functionDetail": { "name": "np.array(...)", "meaning": "把一串数字变成 numpy 的数组", "role": "让这些数字能一次性一起算", "oneLine": "把散装数字装进一个可计算的盒子", "required": "必须" } },
+          { "lineNumber": 4, "code": "y = np.array([2, 4, 6, 8, 10], dtype=np.float32)", "comment": "做出正确答案 y", "explanation": "同上，dtype 表示用 32 位小数存。", "functionDetail": { "name": "dtype=np.float32", "meaning": "把数字统一成 32 位小数", "role": "让计算更统一、少出怪问题", "oneLine": "所有数字都用同一种小数格式", "required": "可选" } },
+          { "lineNumber": 5, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 6, "code": "w, b = 0.0, 0.0", "comment": "先随便给两个参数一个起点", "explanation": "直线的两个数，后面会慢慢改到合适。" },
+          { "lineNumber": 7, "code": "lr = 0.01", "comment": "每次改参数的步子大小", "explanation": "步子太大容易跑飞，太小学得慢。" },
+          { "lineNumber": 8, "code": "epochs = 100", "comment": "一共重复练习 100 次", "explanation": "多练几轮，w 和 b 才会学准。" },
+          { "lineNumber": 9, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 10, "code": "for _ in range(epochs):", "comment": "重复训练很多次（这里 100 次）", "explanation": "循环：从 0 数到 99，做 100 次。", "functionDetail": { "name": "range(epochs)", "meaning": "从 0 数到 epochs-1", "role": "让循环重复指定次数", "oneLine": "要重复做 N 次，就用它", "required": "必须" } },
+          { "lineNumber": 11, "code": "    y_pred = w * x + b", "comment": "用当前 w、b 算预测答案", "explanation": "直线公式：预测 = w 乘 x 再加 b。" },
+          { "lineNumber": 12, "code": "    loss = np.mean((y_pred - y) ** 2)", "comment": "算错得有多离谱的平均值", "explanation": "差值的平方再平均，越小越好。", "functionDetail": { "name": "np.mean(...)", "meaning": "求平均数", "role": "把很多个数平均成一个代表值", "oneLine": "把一堆成绩算个平均分", "required": "可选" }, "functionDetail2": { "name": "** 2", "meaning": "平方", "role": "把差值变正，错越多惩罚越大", "oneLine": "把误差放大，错得多更显眼", "required": "可选" } },
+          { "lineNumber": 13, "code": "    dw = np.mean(2 * (y_pred - y) * x)", "comment": "算 w 该往哪改、改多少", "explanation": "梯度：告诉 w 往哪走能减小错误。" },
+          { "lineNumber": 14, "code": "    db = np.mean(2 * (y_pred - y))", "comment": "算 b 该往哪改、改多少", "explanation": "同理，告诉 b 的更新方向。" },
+          { "lineNumber": 15, "code": "    w -= lr * dw", "comment": "按步子 lr 更新 w", "explanation": "沿梯度反方向走一小步。" },
+          { "lineNumber": 16, "code": "    b -= lr * db", "comment": "按步子 lr 更新 b", "explanation": "同上。" },
+          { "lineNumber": 17, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 18, "code": "print(f\"学到的 w={w:.2f}, b={b:.2f}\")", "comment": "把学到的 w、b 打印出来（两位小数）", "explanation": "让你看到最终结果。", "functionDetail": { "name": "print(...)", "meaning": "打印到屏幕", "role": "把结果显示给你看", "oneLine": "把想看的东西输出出来", "required": "可选" }, "functionDetail2": { "name": "f\"...\"", "meaning": "把变量塞进字符串里", "role": "打印时更清楚、能控制小数位", "oneLine": "把 w、b 自动填进句子里说出来", "required": "可选" } }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "logistic_regression",
+    "name": "逻辑回归",
+    "summary": "用来做二分类：判断是 A 还是 B，输出一个 0～1 之间的概率。",
+    "flowchart": "logistic_regression.png",
+    "functionCheatsheet": [
+      { "name": "def 函数名(...):", "brief": "自己定义一个函数（写一段可重复用的计算）" },
+      { "name": "return ...", "brief": "函数算完以后，把结果交出去" },
+      { "name": "np.exp(...)", "brief": "指数运算（e 的多少次方）" },
+      { "name": "np.zeros(n)", "brief": "造一个长度为 n、全是 0 的数组" },
+      { "name": "x @ w", "brief": "矩阵乘法（一堆数按规则一起算）" },
+      { "name": "np.log(...)", "brief": "对数（算损失时常用）" },
+      { "name": ".reshape(-1, 1)", "brief": "把数组变成「一列多行」的形状" },
+      { "name": "axis=0", "brief": "沿着行方向算（每列得到一个数）" }
+    ],
+    "codeBlocks": [
+      {
+        "title": "二分类示例",
+        "code": "import numpy as np\n\ndef sigmoid(z):\n    return 1 / (1 + np.exp(-z))\n\nx = np.array([[1, 2], [2, 3], [3, 1], [4, 5]], dtype=np.float32)\ny = np.array([0, 0, 1, 1], dtype=np.float32)\n\nw = np.zeros(2)\nb = 0.0\nlr = 0.1\nepochs = 500\n\nfor _ in range(epochs):\n    z = x @ w + b\n    y_pred = sigmoid(z)\n    loss = -np.mean(y * np.log(y_pred + 1e-8) + (1 - y) * np.log(1 - y_pred + 1e-8))\n    dw = np.mean((y_pred - y).reshape(-1, 1) * x, axis=0)\n    db = np.mean(y_pred - y)\n    w -= lr * dw\n    b -= lr * db\n\nprint('预测概率:', sigmoid(x @ w + b))",
+        "lines": [
+          { "lineNumber": 1, "code": "import numpy as np", "comment": "导入 numpy", "explanation": "做数组和数学运算。" },
+          { "lineNumber": 2, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 3, "code": "def sigmoid(z):", "comment": "自己定义一个叫 sigmoid 的函数", "explanation": "把任意数压成 0～1，表示概率。", "functionDetail": { "name": "def 函数名(...):", "meaning": "定义一个函数", "role": "写一段可以重复用的计算", "oneLine": "给这段计算起个名字，以后写名字就能用", "required": "必须" } },
+          { "lineNumber": 4, "code": "    return 1 / (1 + np.exp(-z))", "comment": "把算好的结果交出去；np.exp 是指数", "explanation": "return 把公式结果返回；np.exp 是 e 的多少次方。", "functionDetail": { "name": "return ...", "meaning": "把结果交出去", "role": "函数算完后告诉调用者结果是什么", "oneLine": "算完了，把这个数交给用我的人", "required": "必须" }, "functionDetail2": { "name": "np.exp(...)", "meaning": "e 的多少次方", "role": "指数运算，sigmoid 公式里要用", "oneLine": "算「e 的 x 次方」那个数", "required": "必须" } },
+          { "lineNumber": 5, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 6, "code": "x = np.array([[1, 2], [2, 3], [3, 1], [4, 5]], dtype=np.float32)", "comment": "输入：4 条样本，每条 2 个特征", "explanation": "二维数组：行=样本，列=特征。" },
+          { "lineNumber": 7, "code": "y = np.array([0, 0, 1, 1], dtype=np.float32)", "comment": "标签：前两个是 0，后两个是 1", "explanation": "正确答案，模型要学出边界。" },
+          { "lineNumber": 8, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 9, "code": "w = np.zeros(2)", "comment": "权重先全设为 0", "explanation": "两个特征对应两个权重。", "functionDetail": { "name": "np.zeros(n)", "meaning": "造一个全是 0 的数组", "role": "生成长度为 n 的 0 向量，用来当初始权重", "oneLine": "先摆一排 0，后面再慢慢改", "required": "可选" } },
+          { "lineNumber": 10, "code": "b = 0.0", "comment": "偏置先设为 0", "explanation": "和线性回归里的 b 一样。" },
+          { "lineNumber": 11, "code": "lr = 0.1", "comment": "学习率（步子大小）", "explanation": "更新参数时每次走多远。" },
+          { "lineNumber": 12, "code": "epochs = 500", "comment": "训练 500 轮", "explanation": "多练几轮才学得准。" },
+          { "lineNumber": 13, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 14, "code": "for _ in range(epochs):", "comment": "重复 500 次", "explanation": "循环训练。" },
+          { "lineNumber": 15, "code": "    z = x @ w + b", "comment": "线性部分：x 乘 w 再加 b", "explanation": "矩阵乘法：一批样本一起算。", "functionDetail": { "name": "x @ w", "meaning": "矩阵乘法", "role": "把 x 和 w 按规则乘起来，一批数一起算", "oneLine": "一行数和一列数对应相乘再相加", "required": "必须" } },
+          { "lineNumber": 16, "code": "    y_pred = sigmoid(z)", "comment": "通过 sigmoid 得到 0～1 的概率", "explanation": "把分数压成概率。" },
+          { "lineNumber": 17, "code": "    loss = -np.mean(y * np.log(y_pred + 1e-8) + (1 - y) * np.log(1 - y_pred + 1e-8))", "comment": "交叉熵损失（np.log 是对数）", "explanation": "预测越准损失越小；1e-8 防 log(0)。", "functionDetail": { "name": "np.log(...)", "meaning": "对数", "role": "算损失时用来衡量「错多少」", "oneLine": "一种数学运算，损失公式里会用到", "required": "必须" } },
+          { "lineNumber": 18, "code": "    dw = np.mean((y_pred - y).reshape(-1, 1) * x, axis=0)", "comment": "w 的梯度（reshape 改形状，axis=0 沿行算）", "explanation": "reshape 把一列变成多行一列；axis=0 表示按列求平均。", "functionDetail": { "name": ".reshape(-1, 1)", "meaning": "把数组变成一列多行", "role": "让形状对上，才能和 x 做乘法", "oneLine": "把一排数竖过来排", "required": "必须" }, "functionDetail2": { "name": "axis=0", "meaning": "沿着行方向", "role": "在每列上算，得到每列一个数", "oneLine": "按列来算（行方向加在一起）", "required": "可选" } },
+          { "lineNumber": 19, "code": "    db = np.mean(y_pred - y)", "comment": "b 的梯度", "explanation": "对 b 求导。" },
+          { "lineNumber": 20, "code": "    w -= lr * dw", "comment": "更新 w", "explanation": "沿梯度反方向走一步。" },
+          { "lineNumber": 21, "code": "    b -= lr * db", "comment": "更新 b", "explanation": "同上。" },
+          { "lineNumber": 22, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 23, "code": "print('预测概率:', sigmoid(x @ w + b))", "comment": "打印每条样本的预测概率", "explanation": "用学到的 w、b 再算一遍看结果。" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mlp",
+    "name": "多层感知机 MLP",
+    "summary": "多层的全连接网络，在线性基础上加非线性，能拟合更复杂的关系。",
+    "flowchart": "mlp.png",
+    "functionCheatsheet": [
+      { "name": "np.clip(z, a, b)", "brief": "把 z 限制在 a～b 之间，防溢出" },
+      { "name": "np.maximum(0, z)", "brief": "逐元素取「0 和 z 里更大的」（ReLU）" },
+      { "name": "np.random.seed(42)", "brief": "固定随机数，每次运行结果一致" },
+      { "name": "np.random.randn(m, n)", "brief": "生成 m 行 n 列的随机数（标准正态）" },
+      { "name": "X[:, 0]", "brief": "取数组第 0 列（所有行）" },
+      { "name": ".astype(np.float32)", "brief": "把类型转成 32 位小数" },
+      { "name": "a1.T", "brief": "转置（行变列、列变行）" },
+      { "name": "len(X)", "brief": "取长度（这里是样本个数）" }
+    ],
+    "codeBlocks": [
+      {
+        "title": "手写 MLP 与训练",
+        "code": "import numpy as np\n\ndef sigmoid(z):\n    return 1 / (1 + np.exp(-np.clip(z, -500, 500)))\n\ndef relu(z):\n    return np.maximum(0, z)\n\ndef softmax(z):\n    e = np.exp(z - z.max(axis=1, keepdims=True))\n    return e / e.sum(axis=1, keepdims=True)\n\nnp.random.seed(42)\nX = np.random.randn(100, 4)\nY = (X[:, 0] + X[:, 1] > 0).astype(np.float32)\n\nW1 = np.random.randn(4, 8) * 0.1\nb1 = np.zeros(8)\nW2 = np.random.randn(8, 1) * 0.1\nb2 = np.zeros(1)\nlr = 0.01\n\nfor _ in range(500):\n    z1 = X @ W1 + b1\n    a1 = relu(z1)\n    z2 = a1 @ W2 + b2\n    pred = sigmoid(z2)\n    loss = -np.mean(Y.reshape(-1,1) * np.log(pred + 1e-8) + (1 - Y.reshape(-1,1)) * np.log(1 - pred + 1e-8))\n    d_pred = pred - Y.reshape(-1, 1)\n    dW2 = a1.T @ d_pred / len(X)\n    db2 = np.mean(d_pred, axis=0)\n    da1 = d_pred @ W2.T\n    da1[z1 <= 0] = 0\n    dW1 = X.T @ da1 / len(X)\n    db1 = np.mean(da1, axis=0)\n    W2 -= lr * dW2\n    b2 -= lr * db2\n    W1 -= lr * dW1\n    b1 -= lr * db1\n\nprint('损失:', loss)",
+        "lines": [
+          { "lineNumber": 1, "code": "import numpy as np", "comment": "导入 numpy（做数组/矩阵运算）", "explanation": "MLP 的核心就是大量的矩阵乘法、加法、求平均等，numpy 最适合做这些事。" },
+          { "lineNumber": 2, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 3, "code": "def sigmoid(z):", "comment": "定义 sigmoid（压成 0～1）", "explanation": "sigmoid 常用来做二分类输出：值越接近 1 越像正类，越接近 0 越像负类。" },
+          { "lineNumber": 4, "code": "    return 1 / (1 + np.exp(-np.clip(z, -500, 500)))", "comment": "np.exp / np.clip 防溢出", "explanation": "np.exp 是指数函数。为了避免 z 很大/很小时 exp 溢出，我们先用 np.clip 把 z 限制在 [-500, 500] 再算。" },
+          { "lineNumber": 5, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 6, "code": "def relu(z):", "comment": "ReLU 激活（负数变 0）", "explanation": "ReLU 让网络有非线性能力：如果没有激活函数，多层叠起来本质还是线性的，就学不出复杂关系。" },
+          { "lineNumber": 7, "code": "    return np.maximum(0, z)", "comment": "np.maximum：逐元素取更大值", "explanation": "np.maximum(0, z) 会对 z 的每个元素单独比较：小于 0 的变成 0，大于 0 的保持不变。" },
+          { "lineNumber": 8, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 9, "code": "def softmax(z):", "comment": "softmax（多分类常用）", "explanation": "softmax 把一堆数变成一组概率（加起来=1）。这段代码为了示范写出来，本例二分类最终用 sigmoid。" },
+          { "lineNumber": 10, "code": "    e = np.exp(z - z.max(axis=1, keepdims=True))", "comment": "先减最大值再 exp", "explanation": "z.max(axis=1, keepdims=True) 表示每一行取最大值并保持二维形状，减它是为了数值稳定（防止 exp 太大）。" },
+          { "lineNumber": 11, "code": "    return e / e.sum(axis=1, keepdims=True)", "comment": "sum 后归一化", "explanation": "e.sum(axis=1, keepdims=True) 是每一行求和；用 e 除以行和，就得到每行加起来等于 1 的概率。" },
+          { "lineNumber": 12, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 13, "code": "np.random.seed(42)", "comment": "固定随机数（便于复现）", "explanation": "固定种子后，每次运行生成的随机数据/权重都一样，小白学习时更容易对上结果。" },
+          { "lineNumber": 14, "code": "X = np.random.randn(100, 4)", "comment": "np.random.randn：生成标准正态随机数", "explanation": "randn(100,4) 会生成 100 行 4 列的随机数组，数值大多在 -3 到 3 附近，用来当作假数据。第一次出现的 randn 记住：它是「随机造数据」的常用工具。" },
+          { "lineNumber": 15, "code": "Y = (X[:, 0] + X[:, 1] > 0).astype(np.float32)", "comment": "astype(np.float32)：把类型变成 32 位小数", "explanation": "X[:,0] 表示取第 0 列。这里用一个简单规则造标签：前两列之和>0 就是 1，否则 0。astype(np.float32) 把 True/False 变成 1.0/0.0，方便后面算损失。" },
+          { "lineNumber": 16, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 17, "code": "W1 = np.random.randn(4, 8) * 0.1", "comment": "第一层权重（4->8），小随机数初始化", "explanation": "权重用小随机数开局更容易训练稳定。乘 0.1 是把随机数缩小，避免一开始输出太大。" },
+          { "lineNumber": 18, "code": "b1 = np.zeros(8)", "comment": "np.zeros：生成全 0 数组（偏置）", "explanation": "np.zeros(8) 生成长度为 8 的全 0 向量。偏置可以从 0 开始学。" },
+          { "lineNumber": 19, "code": "W2 = np.random.randn(8, 1) * 0.1", "comment": "第二层权重（8->1）", "explanation": "隐藏层 8 维输出，最后输出 1 维，用 sigmoid 变成概率。" },
+          { "lineNumber": 20, "code": "b2 = np.zeros(1)", "comment": "输出偏置", "explanation": "输出层的偏置，一个数。" },
+          { "lineNumber": 21, "code": "lr = 0.01", "comment": "学习率（每次更新走多大步）", "explanation": "lr 越大更新越猛，越小更新越稳但更慢。0.01 常作为起步。" },
+          { "lineNumber": 22, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 23, "code": "for _ in range(500):", "comment": "训练 500 轮", "explanation": "每轮都做：前向算预测 -> 算损失 -> 反向算梯度 -> 更新参数。" },
+          { "lineNumber": 24, "code": "    z1 = X @ W1 + b1", "comment": "@：矩阵乘法（批量计算）", "explanation": "X 的形状是 (100,4)，W1 是 (4,8)，用 @ 得到 (100,8)。这一步是「全连接层」：把 4 个特征组合成 8 个隐藏特征。" },
+          { "lineNumber": 25, "code": "    a1 = relu(z1)", "comment": "加非线性（ReLU）", "explanation": "ReLU 让模型不只是线性组合，从而能学更复杂的关系。" },
+          { "lineNumber": 26, "code": "    z2 = a1 @ W2 + b2", "comment": "第二层全连接", "explanation": "(100,8) @ (8,1) -> (100,1)，每个样本得到一个输出分数。" },
+          { "lineNumber": 27, "code": "    pred = sigmoid(z2)", "comment": "输出概率（0～1）", "explanation": "sigmoid 后 pred 就是每个样本为正类的概率。" },
+          { "lineNumber": 28, "code": "    loss = -np.mean(Y.reshape(-1,1) * np.log(pred + 1e-8) + (1 - Y.reshape(-1,1)) * np.log(1 - pred + 1e-8))", "comment": "交叉熵损失（np.log / np.mean）", "explanation": "np.log 是对数。交叉熵会惩罚「自信但错」的预测。+1e-8 是防止 log(0)。np.mean 表示对全部样本取平均。" },
+          { "lineNumber": 29, "code": "    d_pred = pred - Y.reshape(-1, 1)", "comment": "输出层误差", "explanation": "对二分类交叉熵+sigmoid 的组合，梯度形式非常简洁：pred - y。" },
+          { "lineNumber": 30, "code": "    dW2 = a1.T @ d_pred / len(X)", "comment": "求 W2 梯度（转置 .T）", "explanation": "a1.T 把 (100,8) 变成 (8,100)，再 @ (100,1) 得到 (8,1)。除以 len(X) 是平均梯度。" },
+          { "lineNumber": 31, "code": "    db2 = np.mean(d_pred, axis=0)", "comment": "求 b2 梯度", "explanation": "偏置对每个样本影响相同，所以把误差在样本维度求平均即可。" },
+          { "lineNumber": 32, "code": "    da1 = d_pred @ W2.T", "comment": "梯度传回隐藏层", "explanation": "W2.T 把 (8,1) 变成 (1,8)，(100,1) @ (1,8) -> (100,8)，得到隐藏层的误差。" },
+          { "lineNumber": 33, "code": "    da1[z1 <= 0] = 0", "comment": "ReLU：z<=0 的梯度置 0", "explanation": "ReLU 在 z<=0 时导数是 0，说明这些位置对输出没贡献，梯度也不往回传。" },
+          { "lineNumber": 34, "code": "    dW1 = X.T @ da1 / len(X)", "comment": "求 W1 梯度", "explanation": "同理：(4,100) @ (100,8) -> (4,8)。" },
+          { "lineNumber": 35, "code": "    db1 = np.mean(da1, axis=0)", "comment": "求 b1 梯度", "explanation": "对样本维度平均，得到每个隐藏神经元的偏置梯度。" },
+          { "lineNumber": 36, "code": "    W2 -= lr * dW2", "comment": "更新 W2", "explanation": "沿梯度反方向更新：让损失变小。" },
+          { "lineNumber": 37, "code": "    b2 -= lr * db2", "comment": "更新 b2", "explanation": "同上。" },
+          { "lineNumber": 38, "code": "    W1 -= lr * dW1", "comment": "更新 W1", "explanation": "同上。" },
+          { "lineNumber": 39, "code": "    b1 -= lr * db1", "comment": "更新 b1", "explanation": "同上。" },
+          { "lineNumber": 40, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 41, "code": "print('损失:', loss)", "comment": "打印最后损失", "explanation": "损失越小通常说明学得越好（这里只是演示数据）。" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cnn",
+    "name": "卷积神经网络 CNN",
+    "summary": "用卷积在图像上滑动提取局部特征，适合做图像分类、检测等。",
+    "flowchart": "cnn.png",
+    "functionCheatsheet": [
+      { "name": "np.random.randn(1,5,5)", "brief": "生成 1 通道 5×5 的随机数组（当图）" },
+      { "name": "np.zeros((1,3,3))", "brief": "造一个 1×3×3 的全 0 数组（存结果）" },
+      { "name": "np.sum(...)", "brief": "把一堆数全部加起来得到一个数" },
+      { "name": "img[0, i:i+3, j:j+3]", "brief": "切片：裁出图上 3×3 的一块" },
+      { "name": ".shape", "brief": "看数组的形状（几行几列等）" }
+    ],
+    "codeBlocks": [
+      {
+        "title": "用 NumPy 手写简单卷积",
+        "code": "import numpy as np\n\n# 模拟一张 5x5 的小图，1 个通道\nimg = np.random.randn(1, 5, 5).astype(np.float32)\n# 一个 3x3 的卷积核\nkernel = np.random.randn(1, 3, 3).astype(np.float32) * 0.1\n\n# 卷积：在图上滑动核，对应位置相乘再求和\nout = np.zeros((1, 3, 3))\nfor i in range(3):\n    for j in range(3):\n        out[0, i, j] = np.sum(img[0, i:i+3, j:j+3] * kernel[0])\n\nprint('卷积后形状:', out.shape)\nprint('输出样本:', out[0, 0, :])",
+        "lines": [
+          { "lineNumber": 1, "code": "import numpy as np", "comment": "导入库", "explanation": "这里用 numpy 手写一次卷积，理解「滑动窗口、对应相乘再求和」在做什么。" },
+          { "lineNumber": 2, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 3, "code": "# 模拟一张 5x5 的小图", "comment": "输入", "explanation": "CNN 的输入通常是（通道数, 高, 宽），这里 1 通道、5x5 的图。" },
+          { "lineNumber": 4, "code": "img = np.random.randn(1, 5, 5).astype(np.float32)", "comment": "np.random.randn + astype(np.float32)", "explanation": "np.random.randn(1,5,5) 生成 1 通道的 5x5 随机数组。astype(np.float32) 是把类型变成 32 位小数：占内存更小、计算更快，深度学习里常用。"},
+          { "lineNumber": 5, "code": "# 一个 3x3 的卷积核", "comment": "卷积核大小", "explanation": "卷积核可以理解成一个小窗口（这里 3x3），它在图上滑动，提取局部特征（比如边缘、纹理）。" },
+          { "lineNumber": 6, "code": "kernel = np.random.randn(1, 3, 3).astype(np.float32) * 0.1", "comment": "卷积核用小随机数初始化", "explanation": "第一次出现的 *0.1：把随机数缩小，避免数值太大。真实训练里卷积核会通过学习自动变成「有用的形状」。" },
+          { "lineNumber": 7, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 8, "code": "# 卷积：在图上滑动核，对应位置相乘再求和", "comment": "卷积一句话", "explanation": "卷积=窗口覆盖一块区域→逐元素相乘→把结果加起来→得到输出的一个点；再移动窗口重复这个过程。" },
+          { "lineNumber": 9, "code": "out = np.zeros((1, 3, 3))", "comment": "np.zeros：先准备全 0 输出", "explanation": "输出大小为什么是 3x3：输入 5x5，用 3x3 核且不补边时，能放的位置是 (5-3+1)=3，所以输出是 3x3。" },
+          { "lineNumber": 10, "code": "for i in range(3):", "comment": "遍历输出的行", "explanation": "i 表示输出的第几行，对应输入窗口在纵向的位置。" },
+          { "lineNumber": 11, "code": "    for j in range(3):", "comment": "遍历输出的列", "explanation": "j 表示输出的第几列，对应输入窗口在横向的位置。" },
+          { "lineNumber": 12, "code": "        out[0, i, j] = np.sum(img[0, i:i+3, j:j+3] * kernel[0])", "comment": "切片 i:i+3 / np.sum 求和", "explanation": "img[0, i:i+3, j:j+3] 是裁出 3x3 小块（切片语法：起点:终点）。与 kernel[0] 做逐元素乘法后，用 np.sum 把 9 个数加起来，就是这个位置的卷积结果。" },
+          { "lineNumber": 13, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 14, "code": "print('卷积后形状:', out.shape)", "comment": "查看输出大小", "explanation": "out.shape 会打印形状，确认我们的卷积输出是 (1,3,3)。" },
+          { "lineNumber": 15, "code": "print('输出样本:', out[0, 0, :])", "comment": "看一行输出", "explanation": "out[0,0,:] 表示第 0 个通道、第 0 行、这一行所有列，方便快速看看数值长什么样。" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rnn",
+    "name": "循环神经网络 RNN",
+    "summary": "按时间步处理序列，上一步的隐藏状态会传给下一步，有「记忆」。",
+    "flowchart": "rnn.png",
+    "functionCheatsheet": [
+      { "name": "T, D, H = 4, 2, 3", "brief": "序列长度、输入维度、隐藏维度" },
+      { "name": "x[t]", "brief": "取第 t 个时间步的输入" },
+      { "name": "np.tanh(...)", "brief": "双曲正切，把数压到 -1～1" },
+      { "name": "range(T)", "brief": "从 0 到 T-1，按时间步循环" }
+    ],
+    "codeBlocks": [
+      {
+        "title": "单步 RNN 计算（NumPy）",
+        "code": "import numpy as np\n\n# 序列长度 4，每个时间步输入维度 2，隐藏维度 3\nT, D, H = 4, 2, 3\nx = np.random.randn(T, D).astype(np.float32) * 0.1\nWx = np.random.randn(D, H).astype(np.float32) * 0.1\nWh = np.random.randn(H, H).astype(np.float32) * 0.1\nb = np.zeros(H)\n\nh = np.zeros(H)\nfor t in range(T):\n    h = np.tanh(x[t] @ Wx + h @ Wh + b)\n\nprint('最后一步隐藏状态:', h)",
+        "lines": [
+          { "lineNumber": 1, "code": "import numpy as np", "comment": "导入 numpy", "explanation": "RNN 里也会用到矩阵乘法、tanh 等，numpy 足够演示核心想法。" },
+          { "lineNumber": 2, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 3, "code": "# 序列长度 4，每个时间步输入维度 2，隐藏维度 3", "comment": "先定好三个维度", "explanation": "T=时间步数（序列有多长），D=每步输入多少个数字，H=隐藏状态有多少个数字（可以理解为记忆的容量）。" },
+          { "lineNumber": 4, "code": "T, D, H = 4, 2, 3", "comment": "T/D/H 赋值", "explanation": "把三个整数分别放进 T、D、H 里，后面用它们创建数组。" },
+          { "lineNumber": 5, "code": "x = np.random.randn(T, D).astype(np.float32) * 0.1", "comment": "randn 造序列 + astype 类型", "explanation": "np.random.randn(T,D) 造一个 (4,2) 的随机序列；astype(np.float32) 变成 32 位小数；*0.1 缩小数值，让演示更稳定。" },
+          { "lineNumber": 6, "code": "Wx = np.random.randn(D, H).astype(np.float32) * 0.1", "comment": "Wx：输入->隐藏 的权重", "explanation": "Wx 形状 (2,3)。当前输入 x[t]（2 个数）乘它，会得到 3 个数，作为对隐藏状态的影响。" },
+          { "lineNumber": 7, "code": "Wh = np.random.randn(H, H).astype(np.float32) * 0.1", "comment": "Wh：隐藏->隐藏 的权重", "explanation": "Wh 形状 (3,3)。上一步隐藏 h（3 个数）乘它，相当于把「记忆」带到下一步。" },
+          { "lineNumber": 8, "code": "b = np.zeros(H)", "comment": "b：偏置（全 0 开始）", "explanation": "np.zeros(H) 生成长度为 3 的全 0 向量，偏置可以从 0 学起。" },
+          { "lineNumber": 9, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 10, "code": "h = np.zeros(H)", "comment": "初始隐藏状态 h=0", "explanation": "序列一开始没有记忆，所以常用全 0 作为初始隐藏状态。" },
+          { "lineNumber": 11, "code": "for t in range(T):", "comment": "按时间步循环", "explanation": "range(T) 会产生 0,1,2,3，表示序列的每个时间步。" },
+          { "lineNumber": 12, "code": "    h = np.tanh(x[t] @ Wx + h @ Wh + b)", "comment": "tanh + @ 矩阵乘法", "explanation": "@ 是矩阵乘法：x[t]@Wx 得到输入贡献，h@Wh 得到记忆贡献。np.tanh 把结果压到 -1～1，让数值不会无限变大。" },
+          { "lineNumber": 13, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 14, "code": "print('最后一步隐藏状态:', h)", "comment": "输出最后记忆", "explanation": "h 就是模型看完整个序列后留下的「总结信息」（记忆）。" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lstm",
+    "name": "LSTM",
+    "summary": "带门控的 RNN，能更好地记住长序列里的信息，减轻梯度消失。",
+    "flowchart": "lstm.png",
+    "functionCheatsheet": [
+      { "name": "np.concatenate([x, h_prev])", "brief": "把两个数组接在一起（拼成一根长向量）" },
+      { "name": "1/(1+np.exp(-...))", "brief": "sigmoid 公式（得到 0～1）" },
+      { "name": "f * c_prev + i * cand", "brief": "更新细胞状态：忘掉一点旧的、加一点新的" },
+      { "name": "o * np.tanh(c)", "brief": "输出门乘细胞状态，得到当前隐藏 h" }
+    ],
+    "codeBlocks": [
+      {
+        "title": "LSTM 单步（NumPy 简化版）",
+        "code": "import numpy as np\n\nD, H = 2, 3\nx = np.random.randn(D).astype(np.float32) * 0.1\nh_prev = np.zeros(H)\nc_prev = np.zeros(H)\nWf = np.random.randn(D + H, H).astype(np.float32) * 0.1\nWi = np.random.randn(D + H, H).astype(np.float32) * 0.1\nWc = np.random.randn(D + H, H).astype(np.float32) * 0.1\nWo = np.random.randn(D + H, H).astype(np.float32) * 0.1\nxc = np.concatenate([x, h_prev])\nf = 1 / (1 + np.exp(-(xc @ Wf)))\ni = 1 / (1 + np.exp(-(xc @ Wi)))\ncand = np.tanh(xc @ Wc)\nc = f * c_prev + i * cand\no = 1 / (1 + np.exp(-(xc @ Wo)))\nh = o * np.tanh(c)\nprint('LSTM 隐藏 h:', h)",
+        "lines": [
+          { "lineNumber": 1, "code": "import numpy as np", "comment": "导入 numpy", "explanation": "LSTM 用到拼接、矩阵乘法、sigmoid/tanh 等运算，用 numpy 演示最直观。" },
+          { "lineNumber": 2, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 3, "code": "D, H = 2, 3", "comment": "输入维度 D / 隐藏维度 H", "explanation": "D 是当前输入有几个数字，H 是记忆（隐藏状态）有几个数字。" },
+          { "lineNumber": 4, "code": "x = np.random.randn(D).astype(np.float32) * 0.1", "comment": "randn 造一个时间步输入", "explanation": "np.random.randn(D) 生成长度为 2 的随机向量，表示当前时间步输入；astype(np.float32) 变成 32 位小数；*0.1 缩小数值。" },
+          { "lineNumber": 5, "code": "h_prev = np.zeros(H)", "comment": "上一时刻隐藏 h（初始为 0）", "explanation": "np.zeros(H) 生成长度为 3 的全 0 向量，作为上一时刻的隐藏状态。" },
+          { "lineNumber": 6, "code": "c_prev = np.zeros(H)", "comment": "上一时刻细胞状态 c（初始为 0）", "explanation": "LSTM 多了一个 c：更像「长期记忆」。一开始也可以全 0。" },
+          { "lineNumber": 7, "code": "Wf = np.random.randn(D + H, H).astype(np.float32) * 0.1", "comment": "Wf：忘记门权重", "explanation": "D+H 表示把 x 和 h 拼在一起后长度是 5，再乘权重得到 H=3 个门控值。" },
+          { "lineNumber": 8, "code": "Wi = np.random.randn(D + H, H).astype(np.float32) * 0.1", "comment": "Wi：输入门权重", "explanation": "输入门决定「这一步要写入多少新信息」。" },
+          { "lineNumber": 9, "code": "Wc = np.random.randn(D + H, H).astype(np.float32) * 0.1", "comment": "Wc：候选记忆权重", "explanation": "候选记忆是「如果我要写入新东西，它长什么样」。" },
+          { "lineNumber": 10, "code": "Wo = np.random.randn(D + H, H).astype(np.float32) * 0.1", "comment": "Wo：输出门权重", "explanation": "输出门决定「从细胞状态里拿多少出来当作隐藏状态」。" },
+          { "lineNumber": 11, "code": "xc = np.concatenate([x, h_prev])", "comment": "np.concatenate：把 x 和 h 拼起来", "explanation": "concatenate 会把两个向量接在一起：长度 2 的 x + 长度 3 的 h_prev -> 长度 5 的 xc。" },
+          { "lineNumber": 12, "code": "f = 1 / (1 + np.exp(-(xc @ Wf)))", "comment": "忘记门 f（sigmoid）", "explanation": "np.exp 是指数函数，这个式子就是 sigmoid。结果在 0～1：越接近 0 越忘掉旧记忆，越接近 1 越保留。" },
+          { "lineNumber": 13, "code": "i = 1 / (1 + np.exp(-(xc @ Wi)))", "comment": "输入门 i（sigmoid）", "explanation": "i 决定写入新信息的比例：0 表示不写，1 表示写满。" },
+          { "lineNumber": 14, "code": "cand = np.tanh(xc @ Wc)", "comment": "候选记忆 cand（tanh）", "explanation": "tanh 把候选值压到 -1～1，让数值稳定。" },
+          { "lineNumber": 15, "code": "c = f * c_prev + i * cand", "comment": "更新细胞状态 c", "explanation": "新记忆 = 保留旧记忆（f*c_prev） + 写入新记忆（i*cand）。这就是 LSTM 的关键。"},
+          { "lineNumber": 16, "code": "o = 1 / (1 + np.exp(-(xc @ Wo)))", "comment": "输出门 o（sigmoid）", "explanation": "o 决定从细胞状态里「露出来」多少。"},
+          { "lineNumber": 17, "code": "h = o * np.tanh(c)", "comment": "得到当前隐藏状态 h", "explanation": "把细胞状态 c 过 tanh，再乘输出门 o，得到当前时刻的隐藏状态 h。"},
+          { "lineNumber": 18, "code": "print('LSTM 隐藏 h:', h)", "comment": "打印结果", "explanation": "这里只做一次时间步的演示，真实训练会在序列上循环并学习这些权重矩阵。" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "transformer",
+    "name": "Transformer",
+    "summary": "用注意力机制处理序列，不按顺序一步步算，能同时看整段内容。",
+    "flowchart": "transformer.png",
+    "functionCheatsheet": [
+      { "name": "Q = x @ Wq", "brief": "用权重 Wq 得到查询 Q" },
+      { "name": "K.T", "brief": "K 的转置（行变列）" },
+      { "name": "np.sqrt(d)", "brief": "开平方根（缩放注意力分数）" },
+      { "name": "keepdims=True", "brief": "求和/取最大时保持维度不变" }
+    ],
+    "codeBlocks": [
+      {
+        "title": "自注意力一步（NumPy）",
+        "code": "import numpy as np\n\n# 3 个词，每个词向量维度 4\nn, d = 3, 4\nx = np.random.randn(n, d).astype(np.float32) * 0.1\nWq = np.random.randn(d, d).astype(np.float32) * 0.1\nWk = np.random.randn(d, d).astype(np.float32) * 0.1\nWv = np.random.randn(d, d).astype(np.float32) * 0.1\n\nQ = x @ Wq\nK = x @ Wk\nV = x @ Wv\nscores = Q @ K.T / np.sqrt(d)\nweights = np.exp(scores) / np.exp(scores).sum(axis=1, keepdims=True)\nout = weights @ V\nprint('自注意力输出形状:', out.shape)",
+        "lines": [
+          { "lineNumber": 1, "code": "import numpy as np", "comment": "导入 numpy", "explanation": "Transformer 的注意力本质就是一堆矩阵乘法和 softmax，numpy 足够说明原理。" },
+          { "lineNumber": 2, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 3, "code": "# 3 个词，每个词向量维度 4", "comment": "先假设一个很小的例子", "explanation": "为了小白好理解，我们只用 3 个词（n=3），每个词用 4 个数字表示（d=4）。" },
+          { "lineNumber": 4, "code": "n, d = 3, 4", "comment": "n=词数，d=向量维度", "explanation": "n 表示序列长度，d 表示每个词向量长度。" },
+          { "lineNumber": 5, "code": "x = np.random.randn(n, d).astype(np.float32) * 0.1", "comment": "np.random.randn 造词向量 + astype", "explanation": "x 是 (3,4) 的数组，表示 3 个词向量。astype(np.float32) 变成 32 位小数，*0.1 缩小数值。" },
+          { "lineNumber": 6, "code": "Wq = np.random.randn(d, d).astype(np.float32) * 0.1", "comment": "Wq：生成 Query 的权重", "explanation": "把词向量映射成 Q（查询向量）。这里用 (4,4) 矩阵，输入输出维度都等于 d。" },
+          { "lineNumber": 7, "code": "Wk = np.random.randn(d, d).astype(np.float32) * 0.1", "comment": "Wk：生成 Key 的权重", "explanation": "把词向量映射成 K（键向量）。" },
+          { "lineNumber": 8, "code": "Wv = np.random.randn(d, d).astype(np.float32) * 0.1", "comment": "Wv：生成 Value 的权重", "explanation": "把词向量映射成 V（值向量）。最后会对 V 做加权求和得到输出。" },
+          { "lineNumber": 9, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 10, "code": "Q = x @ Wq", "comment": "@：矩阵乘法得到 Q", "explanation": "x(3,4) @ Wq(4,4) -> Q(3,4)。每个词得到一个 Query。" },
+          { "lineNumber": 11, "code": "K = x @ Wk", "comment": "得到 K", "explanation": "同理得到 K(3,4)。" },
+          { "lineNumber": 12, "code": "V = x @ Wv", "comment": "得到 V", "explanation": "同理得到 V(3,4)。" },
+          { "lineNumber": 13, "code": "scores = Q @ K.T / np.sqrt(d)", "comment": "算相似度分数 + np.sqrt", "explanation": "K.T 是转置：(3,4)->(4,3)。Q(3,4)@K.T(4,3)->(3,3)，表示每个词对所有词的相似度。除以 sqrt(d) 是标准做法，防止分数太大导致 softmax 极端。"},
+          { "lineNumber": 14, "code": "weights = np.exp(scores) / np.exp(scores).sum(axis=1, keepdims=True)", "comment": "softmax 得到权重（np.exp / sum）", "explanation": "np.exp 把分数变成正数，再除以每行的和，就得到每行加起来=1 的权重。权重越大，表示越关注那个词。" },
+          { "lineNumber": 15, "code": "out = weights @ V", "comment": "按权重对 V 做加权求和", "explanation": "weights(3,3) @ V(3,4) -> out(3,4)。每个词都变成「看过全序列后的新表示」。" },
+          { "lineNumber": 16, "code": "print('自注意力输出形状:', out.shape)", "comment": "输出形状", "explanation": "看到 (3,4) 说明每个词仍是 4 维，只是信息已经融合了全序列。" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yolo_basic",
+    "name": "YOLO 基础版",
+    "summary": "目标检测：在图上划网格，每个格子预测是否有物体、框的位置和类别。",
+    "flowchart": "yolo_basic.png",
+    "functionCheatsheet": [
+      { "name": "grid_h, grid_w = 2, 2", "brief": "网格有几行几列" },
+      { "name": "pred[:, 0]", "brief": "取所有行的第 0 列（置信度）" },
+      { "name": "pred[:, 1:5]", "brief": "取第 1～4 列（框的 x,y,w,h）" },
+      { "name": "sigmoid(pred[:, 0])", "brief": "把置信度压成 0～1 的概率" }
+    ],
+    "codeBlocks": [
+      {
+        "title": "网格预测示意（NumPy）",
+        "code": "import numpy as np\n\n# 把图想象成 2x2 的网格，每个格子预测 1 个框：是否有物体 + 框的 4 个值 (x,y,w,h)\ngrid_h, grid_w = 2, 2\ncells = grid_h * grid_w\n# 每个格子输出：1(置信度) + 4(框)\npred = np.random.randn(cells, 5).astype(np.float32) * 0.1\nconf = 1 / (1 + np.exp(-pred[:, 0]))\nbox = pred[:, 1:5]\nprint('每个格子的置信度:', conf)\nprint('每个格子的框 (x,y,w,h):', box)",
+        "lines": [
+          { "lineNumber": 1, "code": "import numpy as np", "comment": "导入 numpy", "explanation": "这里只做 YOLO 思路的超简化演示：用数组表示「每个网格输出一组预测值」。" },
+          { "lineNumber": 2, "code": "", "comment": "", "explanation": "" },
+          { "lineNumber": 3, "code": "# 把图想象成 2x2 的网格...", "comment": "YOLO 的核心想法（网格）", "explanation": "YOLO 会把图划成很多格子，每个格子负责预测「这个格子附近有没有物体」以及物体框的位置。" },
+          { "lineNumber": 4, "code": "grid_h, grid_w = 2, 2", "comment": "网格高/宽", "explanation": "这里用 2x2 只是方便看；真实 YOLO 会用更细的网格。" },
+          { "lineNumber": 5, "code": "cells = grid_h * grid_w", "comment": "格子总数", "explanation": "2*2=4 个格子，所以我们要有 4 份预测。" },
+          { "lineNumber": 6, "code": "# 每个格子输出：1(置信度) + 4(框)", "comment": "每格输出 5 个数", "explanation": "这里把输出简化成 5 个数：第 1 个是置信度（有没有物体），后 4 个是框（x,y,w,h）。" },
+          { "lineNumber": 7, "code": "pred = np.random.randn(cells, 5).astype(np.float32) * 0.1", "comment": "np.random.randn 造预测 + astype", "explanation": "pred 形状是 (4,5)：4 个格子，每格 5 个数。astype(np.float32) 变成 32 位小数，*0.1 缩小数值。" },
+          { "lineNumber": 8, "code": "conf = 1 / (1 + np.exp(-pred[:, 0]))", "comment": "pred[:,0]：取所有格子的第 0 列", "explanation": "切片 pred[:,0] 意思是「所有行的第 0 列」。用 sigmoid（含 np.exp）把它压成 0～1，作为置信度。" },
+          { "lineNumber": 9, "code": "box = pred[:, 1:5]", "comment": "pred[:,1:5]：取第 1 到 4 列", "explanation": "1:5 表示从第 1 列取到第 4 列（右边不包含 5），得到每个格子的 (x,y,w,h)。" },
+          { "lineNumber": 10, "code": "print('每个格子的置信度:', conf)", "comment": "打印置信度", "explanation": "先看看每个格子认为「有物体」的概率。" },
+          { "lineNumber": 11, "code": "print('每个格子的框 (x,y,w,h):', box)", "comment": "打印框", "explanation": "再看看每个格子预测的框数值（这里只是随机数示意）。" }
+        ]
+      }
+    ]
+  }
+]
